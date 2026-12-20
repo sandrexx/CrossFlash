@@ -1,0 +1,160 @@
+[
+ {
+  "install": "build/crossflash.cpk"
+ },
+ {
+  "expect_pkg": {
+   "name": "CrossFlash",
+   "entries": 1,
+   "kind": "app"
+  }
+ },
+ {
+  "run": "CrossFlash",
+  "entry": 0,
+  "seconds": 2
+ },
+ {
+  "expect_log": "relay setting found"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": 0,
+   "on": true,
+   "dbm": -70,
+   "freq_mhz": 145.325
+  }
+ },
+ {
+  "wait": 1.5
+ },
+ {
+  "tool": "emulator_status",
+  "expect": "\"led_red_tx\": false"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": -1,
+   "on": false
+  }
+ },
+ {
+  "wait": 0.5
+ },
+ {
+  "press": "MENU"
+ },
+ {
+  "wait": 0.3
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": 0,
+   "on": true,
+   "dbm": -70,
+   "freq_mhz": 145.325
+  }
+ },
+ {
+  "wait": 1.5
+ },
+ {
+  "tool": "emulator_status",
+  "expect": "\"led_red_tx\": false"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": -1,
+   "on": false
+  }
+ },
+ {
+  "wait": 0.5
+ },
+ {
+  "press": "MENU"
+ },
+ {
+  "wait": 1
+ },
+ {
+  "expect_log": "running"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": 0,
+   "on": true,
+   "dbm": -70,
+   "freq_mhz": 145.325
+  }
+ },
+ {
+  "wait": 1.5
+ },
+ {
+  "tool": "emulator_status",
+  "expect": "\"led_red_tx\": true"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": -1,
+   "on": false
+  }
+ },
+ {
+  "wait": 1
+ },
+ {
+  "tool": "emulator_status",
+  "expect": "\"led_red_tx\": false"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": 1,
+   "on": true,
+   "dbm": -70,
+   "freq_mhz": 433.5
+  }
+ },
+ {
+  "wait": 1.5
+ },
+ {
+  "tool": "emulator_status",
+  "expect": "\"led_red_tx\": true"
+ },
+ {
+  "press": "EXIT"
+ },
+ {
+  "wait": 1
+ },
+ {
+  "tool": "emulator_status",
+  "expect": "\"led_red_tx\": false"
+ },
+ {
+  "expect_running": false
+ },
+ {
+  "expect_setting": "Cross Band Repeat",
+  "value": "OFF"
+ },
+ {
+  "tool": "set_rf_signal",
+  "args": {
+   "chip": -1,
+   "on": false
+  }
+ },
+ {
+  "expect_stack_free_min": 1024
+ }
+]

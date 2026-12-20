@@ -1,0 +1,86 @@
+{
+ "summary": "CrossFlash is a control screen for the radio's own cross band function: what is received on A is sent on B and the other way round, with limits that stop it in time.",
+ "requires": [
+  "an amateur radio licence; in many countries an unattended relay needs its own permission",
+  "an antenna for both bands",
+  "permission 'radio' (to set slots A and B and to switch the cross band setting)"
+ ],
+ "screens": [
+  {
+   "name": "MAIN",
+   "what": "A above, B below. Green receives, red transmits, the double arrow shows the direction with the seconds. Grey border: off. Blue: waiting. Orange: stopped, with the reason. Below: time on, share of TX in the last 10 minutes, battery"
+  },
+  {
+   "name": "SETTINGS",
+   "what": "frequency, CTCSS tone and power of A and of B (simplex), auto off time, TX limit; locked while the cross band is on"
+  },
+  {
+   "name": "ACTIVITY",
+   "what": "total time in each direction and the last passes"
+  }
+ ],
+ "keys": [
+  {
+   "key": "MENU (OK)",
+   "action": "MAIN: start (asks first, OK again to confirm) / stop; SETTINGS: next value; ACTIVITY: clear"
+  },
+  {
+   "key": "*",
+   "action": "next page"
+  },
+  {
+   "key": "UP / DOWN, LEFT / RIGHT",
+   "action": "SETTINGS: row, value"
+  },
+  {
+   "key": "0-9",
+   "action": "SETTINGS, Freq row: type the frequency, OK ends it"
+  },
+  {
+   "key": "EXIT",
+   "action": "back to MAIN; on MAIN: switch off and leave"
+  }
+ ],
+ "how_to": [
+  {
+   "task": "start a cross band relay",
+   "steps": [
+    "press * and set A and B, on two different bands",
+    "press EXIT, then OK; read the confirmation and press OK again",
+    "leave the app open: it works only while CrossFlash is on the screen"
+   ]
+  },
+  {
+   "task": "stop it",
+   "steps": [
+    "press OK, or EXIT to leave the app: A and B go back to what they were"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why did it stop?",
+   "a": "The main screen says it: auto off time, battery below 7.0 V, TX limit reached or a signal of 3 minutes. After the last two it goes on by itself when the pause is over."
+  },
+  {
+   "q": "The first word is cut",
+   "a": "When the other side starts to talk the radio needs about half a second to change over: press PTT, wait a moment, then talk."
+  },
+  {
+   "q": "It relays other people or noise",
+   "a": "Set a CTCSS tone on that side and the same tone on your handheld: signals without the tone are ignored."
+  },
+  {
+   "q": "The battery was removed while a signal was passing",
+   "a": "The radio's Cross Band Repeat setting may stay on and relay without the app. Open CrossFlash once, it switches it off."
+  }
+ ],
+ "limits": [
+  "works only while the app is open",
+  "simplex on both sides: no repeater shift",
+  "A and B must be on two different bands",
+  "CTCSS only, no DCS",
+  "does not send a call sign",
+  "one direction at a time"
+ ]
+}

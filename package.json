@@ -1,0 +1,34 @@
+{
+  "name": "CrossFlash",
+  "version": "1.0",
+  "author": "IZ8UYT Sandro",
+  "desc": "Cross band relay between slots A and B",
+  "kind": "app",
+  "categories": [
+    "radio"
+  ],
+  "description": "CrossFlash is a control screen for the radio's own cross band function: what is received on A is sent on B, and what is received on B is sent on A. Set frequency, CTCSS tone and power of each side. It never starts by itself: press OK, read the confirmation, press OK again. It works while the app is open. It stops at the auto off time and on low battery, pauses when the radio has transmitted too much, and always switches off when you leave; A and B are put back as they were. THIS APP MAKES THE RADIO TRANSMIT WHEN IT RECEIVES A SIGNAL: you need an amateur radio licence, and in many countries an unattended relay needs its own permission. Use low power and a tone. Do not remove the battery while a signal passes: the cross band setting may stay on (open the app once to switch it off). Source (GPL v3): https://github.com/sandrexx/CrossFlash",
+  "perms": [
+    "radio"
+  ],
+  "icon": "icon.png",
+  "icon_style": "color",
+  "icon_fg": "#FFFFFF",
+  "icon_bg": "#0B0B0B",
+  "components": [
+    {
+      "kind": "app",
+      "bin": "build/main.bin"
+    }
+  ],
+  "entries": [
+    {
+      "name": "CrossFlash",
+      "comp": 0,
+      "id": 0,
+      "menu": true,
+      "size": "standard"
+    }
+  ],
+  "data_kb": 4
+}
